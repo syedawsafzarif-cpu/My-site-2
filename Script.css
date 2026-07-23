@@ -1,0 +1,647 @@
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+
+:root{
+
+    --text:white;
+    --card:rgba(255,255,255,.12);
+    --shadow:rgba(0,0,0,.5);
+
+}
+
+
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:"Segoe UI",Arial,sans-serif;
+
+    overflow:hidden;
+
+    color:var(--text);
+
+    transition:.5s;
+
+}
+
+
+
+
+
+/* LOADING SCREEN */
+
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#020024;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+
+
+.loader-text{
+
+    color:white;
+
+    font-size:35px;
+
+    font-weight:bold;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.loader-bar{
+
+    width:250px;
+
+    height:10px;
+
+    background:#333;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+
+
+.loader-bar div{
+
+    height:100%;
+
+    width:0%;
+
+    background:linear-gradient(
+    90deg,
+    #00c6fb,
+    #ff0080
+    );
+
+    animation:load 2s forwards;
+
+}
+
+
+
+@keyframes load{
+
+    to{
+        width:100%;
+    }
+
+}
+
+
+
+
+
+
+
+/* BACKGROUND */
+
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-2;
+
+
+    background:
+
+    linear-gradient(
+    120deg,
+    #005bea,
+    #00c6fb,
+    #7b2ff7,
+    #ff0080
+    );
+
+
+    background-size:400% 400%;
+
+
+    animation:
+
+    gradient 12s infinite;
+
+
+}
+
+
+
+@keyframes gradient{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+
+
+
+
+
+
+/* CONTROLS */
+
+
+.controls{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+
+.controls button{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    background:rgba(255,255,255,.2);
+
+    color:white;
+
+    backdrop-filter:blur(10px);
+
+    transition:.3s;
+
+}
+
+
+
+.controls button:hover{
+
+    transform:scale(1.15);
+
+    box-shadow:0 0 25px white;
+
+}
+
+
+
+
+
+
+
+/* CARD */
+
+
+.card{
+
+    width:390px;
+
+    padding:40px 30px;
+
+    text-align:center;
+
+
+    background:var(--card);
+
+    backdrop-filter:blur(25px);
+
+
+    border-radius:30px;
+
+
+    position:relative;
+
+
+    transform-style:preserve-3d;
+
+
+    transition:.2s;
+
+
+    box-shadow:
+
+    0 30px 80px var(--shadow);
+
+
+
+}
+
+
+
+/* RGB BORDER */
+
+
+.card::before{
+
+
+    content:"";
+
+    position:absolute;
+
+    inset:-3px;
+
+
+    border-radius:33px;
+
+
+    background:
+
+    linear-gradient(
+    45deg,
+    #00ffff,
+    #ff00ff,
+    #ffff00,
+    #00ffff
+    );
+
+
+    background-size:400%;
+
+
+    animation:
+
+    borderMove 6s linear infinite;
+
+
+    z-index:-1;
+
+
+}
+
+
+
+@keyframes borderMove{
+
+
+0%{
+background-position:0%;
+}
+
+100%{
+background-position:400%;
+}
+
+
+}
+
+
+
+
+
+
+
+/* STATUS */
+
+
+.status{
+
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 15px;
+
+
+    border-radius:20px;
+
+
+    background:rgba(0,0,0,.3);
+
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+.status span{
+
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:#00ff66;
+
+
+    box-shadow:0 0 15px #00ff66;
+
+
+}
+
+
+
+
+
+
+
+/* PROFILE */
+
+
+.logo{
+
+    width:170px;
+
+    height:170px;
+
+
+    object-fit:cover;
+
+
+    border-radius:50%;
+
+
+    border:5px solid white;
+
+
+    box-shadow:
+
+    0 0 30px cyan;
+
+
+    animation:pulse 3s infinite;
+
+}
+
+
+
+@keyframes pulse{
+
+
+50%{
+
+box-shadow:
+
+0 0 60px #00c6fb;
+
+}
+
+
+}
+
+
+
+
+
+
+h1{
+
+    margin-top:20px;
+
+    font-size:36px;
+
+}
+
+
+
+
+
+
+.typing{
+
+    margin:15px;
+
+    opacity:.85;
+
+}
+
+
+
+
+
+
+.visitor{
+
+    margin:20px;
+
+    font-size:16px;
+
+}
+
+
+
+
+
+
+
+
+/* BUTTONS */
+
+
+.button{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+
+    padding:16px;
+
+    margin:15px 0;
+
+
+    border-radius:18px;
+
+
+    text-decoration:none;
+
+
+    color:white;
+
+
+    font-weight:bold;
+
+    font-size:18px;
+
+
+    transition:.35s;
+
+
+}
+
+
+
+.button:hover{
+
+    transform:
+
+    translateY(-8px)
+
+    scale(1.05);
+
+
+    box-shadow:
+
+    0 15px 35px black;
+
+
+}
+
+
+
+.instagram{
+
+background:
+linear-gradient(
+45deg,
+#feda75,
+#d62976,
+#962fbf
+);
+
+}
+
+
+
+.snapchat{
+
+background:#fffc00;
+
+color:black;
+
+}
+
+
+
+.discord{
+
+background:#5865F2;
+
+}
+
+
+
+.roblox{
+
+background:#111;
+
+}
+
+
+
+.email{
+
+background:
+
+linear-gradient(
+45deg,
+red,
+blue,
+yellow
+);
+
+color:black;
+
+}
+
+
+
+
+
+footer{
+
+margin-top:25px;
+
+opacity:.8;
+
+}
+
+
+
+
+
+
+/* LIGHT MODE */
+
+
+.light{
+
+--card:rgba(255,255,255,.7);
+
+--text:black;
+
+}
+
+
+
+@media(max-width:450px){
+
+.card{
+
+width:90%;
+
+}
+
+.logo{
+
+width:140px;
+height:140px;
+
+}
+
+
+}
